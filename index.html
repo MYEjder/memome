@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemoMe</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <h1>MemoMe 🔔</h1>
+            </div>
+            <div class="language-selector">
+                <select id="languageSelect">
+                    <option value="tr">🇹🇷 Türkçe</option>
+                    <option value="en">🇺🇸 English</option>
+                    <option value="zh">🇨🇳 中文</option>
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="fr">🇫🇷 Français</option>
+                    <option value="ru">🇷🇺 Русский</option>
+                </select>
+            </div>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <div class="input-group">
+                    <label for="taskInput" data-i18n="taskLabel">Yapılacak İş</label>
+                    <input type="text" id="taskInput" placeholder="Örn: İlaç al..." autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="dateInput" data-i18n="dateLabel">Tarih ve Saat</label>
+                    <input type="datetime-local" id="dateInput">
+                </div>
+                <button id="addBtn" class="primary-btn" data-i18n="addBtn">Hatırlatıcı Ekle</button>
+            </section>
+
+            <section class="list-section">
+                <h2 data-i18n="listTitle">Hatırlatıcılar</h2>
+                <ul id="taskList" class="task-list">
+                    <!-- Tasks will be injected here -->
+                </ul>
+                <div id="emptyState" class="empty-state">
+                    <p data-i18n="emptyList">Henüz hatırlatıcı yok.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>MemoMe &copy; 2026</p>
+        </footer>
+    </div>
+
+    <!-- Audio Element for Notification Sound -->
+    <!-- We will also use Web Audio API as primary, but having a fallback is nice. 
+         Actually, let's stick to pure Web Audio API in JS for no external dependencies. -->
+
+    <script src="app.js"></script>
+</body>
+
+</html>
